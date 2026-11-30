@@ -36,7 +36,7 @@ const EXAM_SCHEDULES = [
     teacherName: TEACHER_NAME,
     teacherPhoto: TEACHER_PHOTO,
     notes: 'PSAS Matematika kelas X3. Masukkan kunci akses khusus kelas X3 dari pengawas.',
-    accessCode: 'KUNCIX3',
+    accessCode: '8429',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
   },
@@ -49,7 +49,7 @@ const EXAM_SCHEDULES = [
     teacherName: TEACHER_NAME,
     teacherPhoto: TEACHER_PHOTO,
     notes: 'PSAS Matematika kelas X12. Masukkan kunci akses khusus kelas X12 dari pengawas.',
-    accessCode: 'KUNCIX12',
+    accessCode: '1735',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
   },
@@ -62,7 +62,7 @@ const EXAM_SCHEDULES = [
     teacherName: TEACHER_NAME,
     teacherPhoto: TEACHER_PHOTO,
     notes: 'PSAS Matematika kelas X10. Masukkan kunci akses khusus kelas X10 dari pengawas.',
-    accessCode: 'KUNCIX10',
+    accessCode: '3186',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
   },
@@ -75,7 +75,7 @@ const EXAM_SCHEDULES = [
     teacherName: TEACHER_NAME,
     teacherPhoto: TEACHER_PHOTO,
     notes: 'PSAS Matematika kelas X9. Masukkan kunci akses khusus kelas X9 dari pengawas.',
-    accessCode: 'KUNCIX9',
+    accessCode: '8621',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
   },
@@ -88,7 +88,7 @@ const EXAM_SCHEDULES = [
     teacherName: TEACHER_NAME,
     teacherPhoto: TEACHER_PHOTO,
     notes: 'PSAS Matematika kelas X7. Masukkan kunci akses khusus kelas X7 dari pengawas.',
-    accessCode: 'KUNCIX7',
+    accessCode: '7419',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
   },
@@ -101,7 +101,7 @@ const EXAM_SCHEDULES = [
     teacherName: TEACHER_NAME,
     teacherPhoto: TEACHER_PHOTO,
     notes: 'PSAS Matematika kelas X5. Masukkan kunci akses khusus kelas X5 dari pengawas.',
-    accessCode: 'KUNCIX5',
+    accessCode: '9372',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
   },
@@ -114,7 +114,7 @@ const EXAM_SCHEDULES = [
     teacherName: TEACHER_NAME,
     teacherPhoto: TEACHER_PHOTO,
     notes: 'PSAS Matematika kelas X11. Masukkan kunci akses khusus kelas X11 dari pengawas.',
-    accessCode: 'KUNCIX11',
+    accessCode: '4957',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
   },
@@ -127,7 +127,7 @@ const EXAM_SCHEDULES = [
     teacherName: TEACHER_NAME,
     teacherPhoto: TEACHER_PHOTO,
     notes: 'PSAS Matematika kelas X8. Masukkan kunci akses khusus kelas X8 dari pengawas.',
-    accessCode: 'KUNCIX8',
+    accessCode: '5093',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
   },
@@ -140,7 +140,7 @@ const EXAM_SCHEDULES = [
     teacherName: TEACHER_NAME,
     teacherPhoto: TEACHER_PHOTO,
     notes: 'PSAS Matematika kelas X4. Masukkan kunci akses khusus kelas X4 dari pengawas.',
-    accessCode: 'KUNCIX4',
+    accessCode: '6148',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
   },
@@ -153,7 +153,7 @@ const EXAM_SCHEDULES = [
     teacherName: TEACHER_NAME,
     teacherPhoto: TEACHER_PHOTO,
     notes: 'PSAS Matematika kelas X6. Masukkan kunci akses khusus kelas X6 dari pengawas.',
-    accessCode: 'KUNCIX6',
+    accessCode: '2854',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
   }
