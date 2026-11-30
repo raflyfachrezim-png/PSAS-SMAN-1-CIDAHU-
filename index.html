@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Ujian Online — SMAN 1 Cidahu</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              900: '#0F172A',
+              800: '#1E293B',
+            },
+            brand: {
+              600: '#1D4ED8',
+              700: '#1E40AF',
+            },
+            accent: {
+              400: '#22D3EE',
+              500: '#06B6D4',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500/20 selection:text-cyan-900">
+
+  <!-- HEADER / NAVBAR -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-navy-900 text-cyan-400 flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm shrink-0 border border-cyan-500/30">
+          S1C
+        </div>
+        <div class="truncate">
+          <p class="text-sm sm:text-base font-bold text-navy-900 leading-tight truncate">SMAN 1 Cidahu</p>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Gerbang Evaluasi Akademik Digital</p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Live Clock WIB -->
+        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200/80 text-xs font-semibold text-slate-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="live-clock">00:00:00 WIB</span>
+        </div>
+
+        <a href="#petunjuk" class="text-xs sm:text-sm font-semibold text-slate-600 hover:text-brand-600 px-2.5 py-1.5 rounded-lg transition">
+          Petunjuk
+        </a>
+
+        <a href="admin.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-navy-900 bg-slate-100 hover:bg-slate-200/80 px-3 py-1.5 rounded-lg border border-slate-200 transition">
+          <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>Admin</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero-pattern text-white relative overflow-hidden border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 relative z-10">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-semibold mb-4">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          <span>Sistem Akses Ujian Terverifikasi</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] mb-4">
+          PORTAL <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">UJIAN ONLINE</span>
+        </h1>
+
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mb-6">
+          Pilih hari, kelas, dan sesi ujian sesuai jadwal resmi <strong class="text-white font-semibold">SMAN 1 Cidahu</strong>, lalu masukkan kode akses dari pengawas ruangan untuk membuka lembar soal Google Form.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#jadwal-ujian" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-lg shadow-blue-950/40 transition">
+            <span>Lihat Jadwal Ujian</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <div class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm text-slate-200">
+            <span>Jam Sekarang:</span>
+            <strong id="hero-clock" class="text-cyan-300 font-bold">--:-- WIB</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
+
+    <!-- JADWAL & FILTER SECTION -->
+    <section id="jadwal-ujian" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Jadwal & Sesi</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-0.5">Daftar Sesi Ujian Kelas</h2>
+          <p class="text-sm text-slate-500 mt-1">Klik salah satu kartu kelas untuk melihat detail guru dan memasukkan kode akses.</p>
+        </div>
+
+        <!-- Pencarian Kelas Cepat -->
+        <div class="relative w-full sm:w-64">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            type="text"
+            id="search-class"
+            placeholder="Cari kelas (misal: X3, X10)..."
+            class="w-full pl-10 pr-4 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-500 transition"
+          />
+        </div>
+      </div>
+
+      <!-- Tab Filter Hari -->
+      <div id="day-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filter Hari Ujian">
+        <button data-day="Semua" class="day-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap bg-navy-900 text-white shadow-sm">
+          Semua Hari
+        </button>
+        <button data-day="Selasa" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+          Selasa
+        </button>
+        <button data-day="Rabu" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+          Rabu
+        </button>
+        <button data-day="Kamis" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+          Kamis
+        </button>
+        <button data-day="Jumat" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+          Jumat
+        </button>
+      </div>
+
+      <!-- Container Kartu Jadwal -->
+      <div id="schedule-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Dirender dinamis oleh JavaScript -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden text-center py-12 px-4 bg-white rounded-2xl border border-dashed border-slate-300">
+        <p class="text-slate-700 font-bold text-base">Jadwal ujian tidak ditemukan</p>
+        <p class="text-slate-500 text-sm mt-1">Coba pilih hari lain atau hapus kata kunci pencarian kelas.</p>
+      </div>
+    </section>
+
+    <!-- PETUNJUK UJIAN SECTION -->
+    <section id="petunjuk" class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs">
+      <div class="flex items-center gap-2.5 mb-5">
+        <span class="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-700 flex items-center justify-center font-bold">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </span>
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-navy-900">Petunjuk & Ketentuan Peserta Ujian</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Pastikan alur berikut diikuti agar proses ujian berjalan lancar.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <span class="inline-block text-xs font-extrabold text-brand-600 bg-blue-50 px-2.5 py-0.5 rounded-md mb-2">LANGKAH 1</span>
+          <h3 class="font-bold text-sm text-navy-900 mb-1">Pilih Hari & Kelas</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Pastikan hari, jam sesi, dan rombongan belajar sesuai dengan jadwal ujianmu.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <span class="inline-block text-xs font-extrabold text-brand-600 bg-blue-50 px-2.5 py-0.5 rounded-md mb-2">LANGKAH 2</span>
+          <h3 class="font-bold text-sm text-navy-900 mb-1">Minta Kode Pengawas</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Kode akses hanya diberikan oleh pengawas saat sesi ujian resmi dimulai.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <span class="inline-block text-xs font-extrabold text-brand-600 bg-blue-50 px-2.5 py-0.5 rounded-md mb-2">LANGKAH 3</span>
+          <h3 class="font-bold text-sm text-navy-900 mb-1">Verifikasi Akses</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Masukkan kode akses dengan tepat. Link soal akan muncul otomatis setelah lolos verifikasi.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <span class="inline-block text-xs font-extrabold text-brand-600 bg-blue-50 px-2.5 py-0.5 rounded-md mb-2">LANGKAH 4</span>
+          <h3 class="font-bold text-sm text-navy-900 mb-1">Kerjakan & Kirim</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Jawab seluruh soal di Google Form sebelum sesi berakhir dan pastikan klik tombol Kirim.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-900 text-slate-300 border-t border-slate-800 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="text-sm font-bold text-white">SMAN 1 Cidahu</p>
+        <p class="text-xs text-slate-400 mt-0.5">Jl. Raya Cidahu, Kabupaten Sukabumi, Jawa Barat • Portal Ujian Online</p>
+      </div>
+      <p class="text-xs text-slate-400">
+        &copy; <span id="footer-year">2026</span> SMAN 1 Cidahu. Seluruh hak cipta dilindungi.
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL VERIFIKASI KODE AKSES -->
+  <div id="verify-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-900/70 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-animate bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
+        <div>
+          <span id="modal-badge" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">
+            Kelas X3 • Selasa
+          </span>
+          <h3 id="modal-title" class="text-lg font-extrabold mt-1">Verifikasi Akses Ujian</h3>
+        </div>
+        <button id="close-modal" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-200 transition" aria-label="Tutup modal">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-5">
+        <!-- Info Guru & Mapel -->
+        <div class="flex items-center gap-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+          <img id="modal-teacher-photo" src="" alt="Foto Guru" class="w-14 h-14 rounded-full object-cover border-2 border-cyan-500/40 shrink-0 bg-slate-200" />
+          <div class="min-w-0">
+            <p id="modal-subject" class="text-sm font-extrabold text-navy-900 truncate">Matematika</p>
+            <p id="modal-teacher" class="text-xs font-semibold text-slate-700 truncate">Nama Guru Pengampu</p>
+            <p id="modal-time" class="text-xs text-slate-500 mt-0.5">07.00 – 08.30 WIB</p>
+          </div>
+        </div>
+
+        <p id="modal-notes" class="text-xs text-slate-600 bg-blue-50/70 border border-blue-100 rounded-xl px-3.5 py-2.5 leading-relaxed">
+          Keterangan ujian akan tampil di sini.
+        </p>
+
+        <!-- Form Input Kode -->
+        <form id="verify-form" class="space-y-3">
+          <div>
+            <label for="access-code-input" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              Kode Akses Pengawas
+            </label>
+            <input
+              type="text"
+              id="access-code-input"
+              autocomplete="off"
+              placeholder="Contoh: UJIAN123"
+              class="w-full px-4 py-3 text-sm font-bold tracking-widest uppercase bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600 focus:bg-white transition"
+            />
+          </div>
+
+          <button
+            type="submit"
+            id="verify-submit-btn"
+            class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2"
+          >
+            <span>Verifikasi Kode Akses</span>
+          </button>
+        </form>
+
+        <!-- Feedback Alert -->
+        <div id="verify-feedback" class="hidden p-3.5 rounded-xl text-xs font-semibold leading-relaxed"></div>
+
+        <!-- Tombol Masuk Google Form (Muncul setelah verifikasi sukses) -->
+        <div id="gform-action-box" class="hidden pt-2 border-t border-slate-100">
+          <a
+            id="gform-link-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2"
+          >
+            <span>Buka Lembar Soal Google Form</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT HALAMAN SISWA (PREVIEW DATA AWAL) -->
+  <script>
+    // Data awal 7 jadwal ujian (sementara di browser sebelum terhubung database Supabase)
+    const INITIAL_SCHEDULES = [
+      {
+        id: 'sch-1',
+        day: 'Selasa',
+        className: 'X3',
+        time: '07.00–08.30',
+        subject: 'Matematika',
+        teacherName: 'Guru Mata Pelajaran Matematika',
+        teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+Matematika&background=0F172A&color=22D3EE&bold=true',
+        notes: 'Penilaian ujian Matematika kelas X3. Siapkan alat tulis dan pastikan koneksi internet stabil.',
+        status: 'active', // 'active' | 'locked' | 'finished'
+        demoCode: 'MTKX3',
+        gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
+      },
+      {
+        id: 'sch-2',
+        day: 'Rabu',
+        className: 'X2',
+        time: '07.00–08.30',
+        subject: 'Matematika',
+        teacherName: 'Guru Mata Pelajaran Matematika',
+        teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+Matematika&background=0F172A&color=22D3EE&bold=true',
+        notes: 'Sesi ujian Matematika kelas X2 sesuai jadwal pagi.',
+        status: 'active',
+        demoCode: 'MTKX2',
+        gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
+      },
+      {
+        id: 'sch-3',
+        day: 'Rabu',
+        className: 'X10',
+        time: '08.30–10.00',
+        subject: 'Matematika',
+        teacherName: 'Guru Mata Pelajaran Matematika',
+        teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+Matematika&background=0F172A&color=22D3EE&bold=true',
+        notes: 'Sesi ujian Matematika kelas X10 pukul 08.30–10.00 WIB.',
+        status: 'locked',
+        demoCode: 'MTKX10',
+        gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
+      },
+      {
+        id: 'sch-4',
+        day: 'Kamis',
+        className: 'X9',
+        time: '07.00–08.30',
+        subject: 'Matematika',
+        teacherName: 'Guru Mata Pelajaran Matematika',
+        teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+Matematika&background=0F172A&color=22D3EE&bold=true',
+        notes: 'Sesi ujian Matematika kelas X9 sesi pertama.',
+        status: 'locked',
+        demoCode: 'MTKX9',
+        gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
+      },
+      {
+        id: 'sch-5',
+        day: 'Kamis',
+        className: 'X7',
+        time: '08.30–10.00',
+        subject: 'Matematika',
+        teacherName: 'Guru Mata Pelajaran Matematika',
+        teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+Matematika&background=0F172A&color=22D3EE&bold=true',
+        notes: 'Sesi ujian Matematika kelas X7 sesi kedua.',
+        status: 'locked',
+        demoCode: 'MTKX7',
+        gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
+      },
+      {
+        id: 'sch-6',
+        day: 'Kamis',
+        className: 'X5',
+        time: '10.45–12.25',
+        subject: 'Matematika',
+        teacherName: 'Guru Mata Pelajaran Matematika',
+        teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+Matematika&background=0F172A&color=22D3EE&bold=true',
+        notes: 'Sesi ujian Matematika kelas X5 sesi ketiga.',
+        status: 'locked',
+        demoCode: 'MTKX5',
+        gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
+      },
+      {
+        id: 'sch-7',
+        day: 'Jumat',
+        className: 'X11',
+        time: '08.30–10.00',
+        subject: 'Matematika',
+        teacherName: 'Guru Mata Pelajaran Matematika',
+        teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+Matematika&background=0F172A&color=22D3EE&bold=true',
+        notes: 'Sesi ujian Matematika kelas X11 hari Jumat.',
+        status: 'locked',
+        demoCode: 'MTKX11',
+        gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
+      }
+    ];
+
+    let selectedDay = 'Semua';
+    let searchQuery = '';
+    let activeSchedule = null;
+    let failedAttempts = 0;
+
+    const gridEl = document.getElementById('schedule-grid');
+    const emptyStateEl = document.getElementById('empty-state');
+    const modalEl = document.getElementById('verify-modal');
+
+    function getStatusBadge(status) {
+      if (status === 'active') {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Aktif
+        </span>`;
+      }
+      if (status === 'finished') {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
+          Selesai
+        </span>`;
+      }
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+        Terkunci
+      </span>`;
+    }
+
+    function renderSchedules() {
+      const filtered = INITIAL_SCHEDULES.filter((item) => {
+        const matchDay = selectedDay === 'Semua' || item.day === selectedDay;
+        const matchClass = item.className.toLowerCase().includes(searchQuery.trim().toLowerCase()) ||
+                           item.subject.toLowerCase().includes(searchQuery.trim().toLowerCase());
+        return matchDay && matchClass;
+      });
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+      gridEl.innerHTML = filtered.map((item) => `
+        <article class="exam-card bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between gap-4 shadow-2xs">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-navy-900 text-cyan-300 text-xs font-extrabold tracking-wide">
+                  ${item.className}
+                </span>
+                <span class="text-xs font-semibold text-slate-500">${item.day}</span>
+              </div>
+              ${getStatusBadge(item.status)}
+            </div>
+
+            <h3 class="text-lg font-extrabold text-navy-900">${item.subject}</h3>
+            <p class="text-xs font-semibold text-brand-600 mt-1 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>${item.time} WIB</span>
+            </p>
+          </div>
+
+          <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="${item.teacherPhoto}" alt="${item.teacherName}" class="w-9 h-9 rounded-full object-cover bg-slate-100 shrink-0" />
+              <div class="min-w-0">
+                <p class="text-[11px] text-slate-400 font-medium">Guru Pengampu</p>
+                <p class="text-xs font-bold text-slate-700 truncate">${item.teacherName}</p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="openVerifyModal('${item.id}')"
+              class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-brand-600 text-white text-xs font-bold transition shrink-0 cursor-pointer"
+            >
+              Masuk Sesi
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openVerifyModal(id) {
+      const schedule = INITIAL_SCHEDULES.find((s) => s.id === id);
+      if (!schedule) return;
+
+      activeSchedule = schedule;
+      failedAttempts = 0;
+
+      document.getElementById('modal-badge').textContent = `Kelas ${schedule.className} • ${schedule.day}`;
+      document.getElementById('modal-title').textContent = `Ujian ${schedule.subject}`;
+      document.getElementById('modal-teacher-photo').src = schedule.teacherPhoto;
+      document.getElementById('modal-subject').textContent = `${schedule.subject} — Kelas ${schedule.className}`;
+      document.getElementById('modal-teacher').textContent = schedule.teacherName;
+      document.getElementById('modal-time').textContent = `${schedule.day}, ${schedule.time} WIB`;
+      document.getElementById('modal-notes').textContent = schedule.notes;
+
+      const codeInput = document.getElementById('access-code-input');
+      const feedbackEl = document.getElementById('verify-feedback');
+      const gformBox = document.getElementById('gform-action-box');
+      const submitBtn = document.getElementById('verify-submit-btn');
+
+      codeInput.value = '';
+      codeInput.disabled = false;
+      submitBtn.disabled = false;
+      feedbackEl.className = 'hidden';
+      feedbackEl.textContent = '';
+      gformBox.classList.add('hidden');
+
+      modalEl.classList.remove('hidden');
+      modalEl.classList.add('flex');
+      setTimeout(() => codeInput.focus(), 50);
+    }
+
+    function closeVerifyModal() {
+      modalEl.classList.add('hidden');
+      modalEl.classList.remove('flex');
+      activeSchedule = null;
+    }
+
+    // Filter Tab Hari
+    document.querySelectorAll('.day-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedDay = btn.dataset.day;
+        document.querySelectorAll('.day-tab').forEach((b) => {
+          b.className = 'day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer';
+        });
+        btn.className = 'day-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap bg-navy-900 text-white shadow-sm cursor-pointer';
+        renderSchedules();
+      });
+    });
+
+    // Search Input
+    document.getElementById('search-class').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderSchedules();
+    });
+
+    // Close Modal events
+    document.getElementById('close-modal').addEventListener('click', closeVerifyModal);
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) closeVerifyModal();
+    });
+
+    // Submit Kode Akses (Simulasi awal sebelum koneksi Supabase)
+    document.getElementById('verify-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!activeSchedule) return;
+
+      const feedbackEl = document.getElementById('verify-feedback');
+      const gformBox = document.getElementById('gform-action-box');
+      const gformBtn = document.getElementById('gform-link-btn');
+      const inputVal = document.getElementById('access-code-input').value.trim().toUpperCase();
+
+      gformBox.classList.add('hidden');
+
+      if (activeSchedule.status === 'locked') {
+        feedbackEl.className = 'p-3.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200';
+        feedbackEl.textContent = 'Sesi ujian ini masih terkunci. Silakan tunggu hingga pengawas membuka sesi.';
+        return;
+      }
+
+      if (activeSchedule.status === 'finished') {
+        feedbackEl.className = 'p-3.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200';
+        feedbackEl.textContent = 'Waktu sesi ujian ini telah berakhir.';
+        return;
+      }
+
+      if (!inputVal) {
+        feedbackEl.className = 'p-3.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200';
+        feedbackEl.textContent = 'Silakan masukkan kode akses terlebih dahulu.';
+        return;
+      }
+
+      if (inputVal === activeSchedule.demoCode) {
+        failedAttempts = 0;
+        feedbackEl.className = 'p-3.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
+        feedbackEl.textContent = 'Kode akses terverifikasi! Silakan klik tombol di bawah untuk mengerjakan ujian.';
+        gformBtn.href = activeSchedule.gformUrl;
+        gformBox.classList.remove('hidden');
+      } else {
+        failedAttempts++;
+        feedbackEl.className = 'p-3.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200';
+        feedbackEl.textContent = `Kode akses tidak sesuai (Percobaan gagal ke-${failedAttempts}). Periksa kembali kode dari pengawas.`;
+      }
+    });
+
+    // Jam Real-Time WIB & Tahun Footer
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      const shortTime = timeStr.slice(0, 5);
+      document.getElementById('live-clock').textContent = `${timeStr} WIB`;
+      document.getElementById('hero-clock').textContent = `${shortTime} WIB`;
+    }
+
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Render awal
+    renderSchedules();
+  </script>
+</body>
+</html>
