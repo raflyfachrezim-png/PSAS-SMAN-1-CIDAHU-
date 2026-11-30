@@ -15,7 +15,7 @@ const EXAM_SCHEDULES = [
     teacherName: 'Guru Matematika SMAN 1 Cidahu',
     teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+X3&background=0F172A&color=22D3EE&bold=true',
     notes: 'Masukkan kode akses khusus kelas X3 dari pengawas.',
-    accessCode: 'X3-MTK',
+    accessCode: 'MATEMATIKAAYU',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
   },
