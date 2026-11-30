@@ -1,11 +1,14 @@
 // =====================================================================
-// DATABASE PORTAL UJIAN ONLINE — SMAN 1 CIDAHU (SEMUA AKTIF)
+// DATABASE PORTAL PSAS MATEMATIKA — RAHAYU KARTINI | SMAN 1 CIDAHU
 // Edit bagian `EXAM_SCHEDULES` di bawah ini untuk mengubah:
 // - accessCode   : kunci masuk khusus per kelas
 // - status       : 'active' (bisa dibuka) | 'locked' (terkunci) | 'finished' (selesai)
-// - teacherPhoto : URL foto guru atau path file di repo (misal 'guru/andi.jpg')
+// - teacherPhoto : URL foto guru atau path file di repo (misal 'guru/rahayu.jpg')
 // - gformUrl     : link Google Form soal
 // =====================================================================
+
+const TEACHER_NAME = 'Rahayu Kartini';
+const TEACHER_PHOTO = 'https://ui-avatars.com/api/?name=Rahayu+Kartini&background=0F172A&color=22D3EE&bold=true';
 
 const EXAM_SCHEDULES = [
   {
@@ -14,9 +17,9 @@ const EXAM_SCHEDULES = [
     className: 'X3',
     time: '07.00–08.30',
     subject: 'Matematika',
-    teacherName: 'Guru Matematika SMAN 1 Cidahu',
-    teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+X3&background=0F172A&color=22D3EE&bold=true',
-    notes: 'Masukkan kunci akses khusus kelas X3 dari pengawas.',
+    teacherName: TEACHER_NAME,
+    teacherPhoto: TEACHER_PHOTO,
+    notes: 'PSAS Matematika kelas X3. Masukkan kunci akses khusus kelas X3 dari pengawas.',
     accessCode: 'KUNCIX3',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
@@ -27,9 +30,9 @@ const EXAM_SCHEDULES = [
     className: 'X2',
     time: '07.00–08.30',
     subject: 'Matematika',
-    teacherName: 'Guru Matematika SMAN 1 Cidahu',
-    teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+X2&background=0F172A&color=22D3EE&bold=true',
-    notes: 'Masukkan kunci akses khusus kelas X2 dari pengawas.',
+    teacherName: TEACHER_NAME,
+    teacherPhoto: TEACHER_PHOTO,
+    notes: 'PSAS Matematika kelas X2. Masukkan kunci akses khusus kelas X2 dari pengawas.',
     accessCode: 'KUNCIX2',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
@@ -40,9 +43,9 @@ const EXAM_SCHEDULES = [
     className: 'X10',
     time: '08.30–10.00',
     subject: 'Matematika',
-    teacherName: 'Guru Matematika SMAN 1 Cidahu',
-    teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+X10&background=0F172A&color=22D3EE&bold=true',
-    notes: 'Masukkan kunci akses khusus kelas X10 dari pengawas.',
+    teacherName: TEACHER_NAME,
+    teacherPhoto: TEACHER_PHOTO,
+    notes: 'PSAS Matematika kelas X10. Masukkan kunci akses khusus kelas X10 dari pengawas.',
     accessCode: 'KUNCIX10',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
@@ -53,9 +56,9 @@ const EXAM_SCHEDULES = [
     className: 'X9',
     time: '07.00–08.30',
     subject: 'Matematika',
-    teacherName: 'Guru Matematika SMAN 1 Cidahu',
-    teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+X9&background=0F172A&color=22D3EE&bold=true',
-    notes: 'Masukkan kunci akses khusus kelas X9 dari pengawas.',
+    teacherName: TEACHER_NAME,
+    teacherPhoto: TEACHER_PHOTO,
+    notes: 'PSAS Matematika kelas X9. Masukkan kunci akses khusus kelas X9 dari pengawas.',
     accessCode: 'KUNCIX9',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
@@ -66,9 +69,9 @@ const EXAM_SCHEDULES = [
     className: 'X7',
     time: '08.30–10.00',
     subject: 'Matematika',
-    teacherName: 'Guru Matematika SMAN 1 Cidahu',
-    teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+X7&background=0F172A&color=22D3EE&bold=true',
-    notes: 'Masukkan kunci akses khusus kelas X7 dari pengawas.',
+    teacherName: TEACHER_NAME,
+    teacherPhoto: TEACHER_PHOTO,
+    notes: 'PSAS Matematika kelas X7. Masukkan kunci akses khusus kelas X7 dari pengawas.',
     accessCode: 'KUNCIX7',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
@@ -79,9 +82,9 @@ const EXAM_SCHEDULES = [
     className: 'X5',
     time: '10.45–12.25',
     subject: 'Matematika',
-    teacherName: 'Guru Matematika SMAN 1 Cidahu',
-    teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+X5&background=0F172A&color=22D3EE&bold=true',
-    notes: 'Masukkan kunci akses khusus kelas X5 dari pengawas.',
+    teacherName: TEACHER_NAME,
+    teacherPhoto: TEACHER_PHOTO,
+    notes: 'PSAS Matematika kelas X5. Masukkan kunci akses khusus kelas X5 dari pengawas.',
     accessCode: 'KUNCIX5',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
@@ -92,9 +95,9 @@ const EXAM_SCHEDULES = [
     className: 'X11',
     time: '08.30–10.00',
     subject: 'Matematika',
-    teacherName: 'Guru Matematika SMAN 1 Cidahu',
-    teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+X11&background=0F172A&color=22D3EE&bold=true',
-    notes: 'Masukkan kunci akses khusus kelas X11 dari pengawas.',
+    teacherName: TEACHER_NAME,
+    teacherPhoto: TEACHER_PHOTO,
+    notes: 'PSAS Matematika kelas X11. Masukkan kunci akses khusus kelas X11 dari pengawas.',
     accessCode: 'KUNCIX11',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
@@ -155,7 +158,7 @@ function renderSchedules() {
       <div>
         <div class="flex items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded-lg bg-[#070c18] text-cyan-300 text-xs font-extrabold tracking-wide">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-cyan-300 text-xs font-extrabold tracking-wide">
               Kelas ${item.className}
             </span>
             <span class="text-xs font-semibold text-slate-500">${item.day}</span>
@@ -164,7 +167,7 @@ function renderSchedules() {
         </div>
 
         <h3 class="text-lg font-extrabold text-slate-900">${item.subject}</h3>
-        <p class="text-xs font-semibold text-blue-600 mt-1 flex items-center gap-1.5">
+        <p class="text-xs font-semibold text-blue-700 mt-1 flex items-center gap-1.5">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
@@ -177,7 +180,7 @@ function renderSchedules() {
           <img
             src="${item.teacherPhoto}"
             alt="${item.teacherName}"
-            onerror="this.src='https://ui-avatars.com/api/?name=Guru&background=0F172A&color=22D3EE&bold=true'"
+            onerror="this.src='https://ui-avatars.com/api/?name=Rahayu+Kartini&background=0F172A&color=22D3EE&bold=true'"
             class="w-9 h-9 rounded-full object-cover bg-slate-100 shrink-0"
           />
           <div class="min-w-0">
@@ -189,7 +192,7 @@ function renderSchedules() {
         <button
           type="button"
           onclick="openVerifyModal('${item.id}')"
-          class="px-3.5 py-2 rounded-xl bg-[#070c18] hover:bg-blue-600 text-white text-xs font-bold transition shrink-0 cursor-pointer"
+          class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-xs font-bold transition shrink-0 cursor-pointer"
         >
           Masuk Sesi
         </button>
@@ -206,11 +209,11 @@ function openVerifyModal(id) {
   failedAttempts = 0;
 
   document.getElementById('modal-badge').textContent = `Kelas ${schedule.className} • ${schedule.day}`;
-  document.getElementById('modal-title').textContent = `Ujian ${schedule.subject}`;
+  document.getElementById('modal-title').textContent = `PSAS ${schedule.subject}`;
 
   const photoEl = document.getElementById('modal-teacher-photo');
   photoEl.onerror = () => {
-    photoEl.src = 'https://ui-avatars.com/api/?name=Guru&background=0F172A&color=22D3EE&bold=true';
+    photoEl.src = 'https://ui-avatars.com/api/?name=Rahayu+Kartini&background=0F172A&color=22D3EE&bold=true';
   };
   photoEl.src = schedule.teacherPhoto;
 
@@ -249,7 +252,7 @@ document.querySelectorAll('.day-tab').forEach((btn) => {
     document.querySelectorAll('.day-tab').forEach((b) => {
       b.className = 'day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white text-slate-700 hover:bg-slate-50 border border-slate-300 cursor-pointer';
     });
-    btn.className = 'day-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap bg-[#070c18] text-white shadow-sm cursor-pointer';
+    btn.className = 'day-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap bg-slate-900 text-white shadow-xs cursor-pointer';
     renderSchedules();
   });
 });
