@@ -11,13 +11,19 @@
 const TEACHER_NAME = 'Rahayu Kartini';
 const TEACHER_PHOTO = ''; // Kosongkan = pakai avatar RK. Isi URL/path foto jika sudah ada foto asli.
 
-// Avatar SVG inisial RK (langsung tampil tanpa nunggu server luar)
+// Avatar SVG inisial RK (nuansa biru royal & sky)
 const RK_AVATAR_SVG =
   'data:image/svg+xml;utf8,' +
   encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
-      <rect width="96" height="96" rx="48" fill="#0f172a"/>
-      <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#22d3ee" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="34" font-weight="800">RK</text>
+      <defs>
+        <linearGradient id="rkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1d4ed8"/>
+          <stop offset="100%" stop-color="#0284c7"/>
+        </linearGradient>
+      </defs>
+      <rect width="96" height="96" rx="48" fill="url(#rkGrad)"/>
+      <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="34" font-weight="800">RK</text>
     </svg>`
   );
 
@@ -173,16 +179,16 @@ const modalEl = document.getElementById('verify-modal');
 
 function getStatusBadge(status) {
   if (status === 'active') {
-    return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+    return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50/90 text-emerald-700 border border-emerald-200">
       <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Aktif
     </span>`;
   }
   if (status === 'finished') {
-    return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
+    return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100/90 text-slate-600 border border-slate-200">
       Selesai
     </span>`;
   }
-  return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+  return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50/90 text-amber-700 border border-amber-200">
     Terkunci
   </span>`;
 }
@@ -211,14 +217,14 @@ function renderSchedules() {
   gridEl.innerHTML = filtered.map((item) => {
     const photoSrc = getTeacherPhotoUrl(item.teacherPhoto);
     return `
-      <article class="exam-card bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between gap-4 shadow-2xs">
+      <article class="exam-card rounded-2xl p-5 flex flex-col justify-between gap-4">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-cyan-300 text-xs font-extrabold tracking-wide">
+              <span class="px-2.5 py-1 rounded-lg bg-blue-700 text-white text-xs font-extrabold tracking-wide shadow-2xs">
                 Kelas ${item.className}
               </span>
-              <span class="text-xs font-semibold text-slate-500">${item.day}</span>
+              <span class="text-xs font-bold text-sky-800">${item.day}</span>
             </div>
             ${getStatusBadge(item.status)}
           </div>
@@ -232,24 +238,24 @@ function renderSchedules() {
           </p>
         </div>
 
-        <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
+        <div class="pt-3.5 border-t border-blue-100/80 flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5 min-w-0">
             <img
               src="${photoSrc}"
               alt="${item.teacherName}"
               onerror="this.onerror=null;this.src='${RK_AVATAR_SVG}'"
-              class="w-9 h-9 rounded-full object-cover bg-slate-900 shrink-0"
+              class="w-9 h-9 rounded-full object-cover bg-blue-700 shrink-0 shadow-2xs"
             />
             <div class="min-w-0">
-              <p class="text-[11px] text-slate-400 font-medium">Guru Pengampu</p>
-              <p class="text-xs font-bold text-slate-700 truncate">${item.teacherName}</p>
+              <p class="text-[11px] text-slate-500 font-medium">Guru Pengampu</p>
+              <p class="text-xs font-bold text-slate-800 truncate">${item.teacherName}</p>
             </div>
           </div>
 
           <button
             type="button"
             onclick="openVerifyModal('${item.id}')"
-            class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-xs font-bold transition shrink-0 cursor-pointer"
+            class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-blue-700 to-sky-600 hover:from-blue-800 hover:to-sky-700 text-white text-xs font-bold transition shrink-0 shadow-2xs cursor-pointer"
           >
             Masuk Sesi
           </button>
@@ -309,9 +315,9 @@ document.querySelectorAll('.day-tab').forEach((btn) => {
   btn.addEventListener('click', () => {
     selectedDay = btn.dataset.day;
     document.querySelectorAll('.day-tab').forEach((b) => {
-      b.className = 'day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white text-slate-700 hover:bg-slate-50 border border-slate-300 cursor-pointer';
+      b.className = 'day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white/80 text-slate-700 hover:bg-white border border-blue-200/80 cursor-pointer';
     });
-    btn.className = 'day-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap bg-slate-900 text-white shadow-xs cursor-pointer';
+    btn.className = 'day-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap bg-blue-700 text-white shadow-sm shadow-blue-700/20 cursor-pointer';
     renderSchedules();
   });
 });
