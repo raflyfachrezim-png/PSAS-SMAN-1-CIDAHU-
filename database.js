@@ -28,32 +28,6 @@ function getTeacherPhotoUrl(customPhoto) {
 
 const EXAM_SCHEDULES = [
   {
-    id: 'x4-senin',
-    day: 'Senin',
-    className: 'X4',
-    time: '07.00–08.30',
-    subject: 'Matematika',
-    teacherName: TEACHER_NAME,
-    teacherPhoto: TEACHER_PHOTO,
-    notes: 'PSAS Matematika kelas X4. Masukkan kunci akses khusus kelas X4 dari pengawas.',
-    accessCode: 'KUNCIX4',
-    status: 'active',
-    gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
-  },
-  {
-    id: 'x6-senin',
-    day: 'Senin',
-    className: 'X6',
-    time: '08.30–10.00',
-    subject: 'Matematika',
-    teacherName: TEACHER_NAME,
-    teacherPhoto: TEACHER_PHOTO,
-    notes: 'PSAS Matematika kelas X6. Masukkan kunci akses khusus kelas X6 dari pengawas.',
-    accessCode: 'KUNCIX6',
-    status: 'active',
-    gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
-  },
-  {
     id: 'x3-selasa',
     day: 'Selasa',
     className: 'X3',
@@ -122,12 +96,25 @@ const EXAM_SCHEDULES = [
     id: 'x5-kamis',
     day: 'Kamis',
     className: 'X5',
-    time: '10.45–12.25',
+    time: '10.45–12.15',
     subject: 'Matematika',
     teacherName: TEACHER_NAME,
     teacherPhoto: TEACHER_PHOTO,
     notes: 'PSAS Matematika kelas X5. Masukkan kunci akses khusus kelas X5 dari pengawas.',
     accessCode: 'KUNCIX5',
+    status: 'active',
+    gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
+  },
+  {
+    id: 'x11-jumat',
+    day: 'Jumat',
+    className: 'X11',
+    time: '08.30–10.00',
+    subject: 'Matematika',
+    teacherName: TEACHER_NAME,
+    teacherPhoto: TEACHER_PHOTO,
+    notes: 'PSAS Matematika kelas X11. Masukkan kunci akses khusus kelas X11 dari pengawas.',
+    accessCode: 'KUNCIX11',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
   },
@@ -145,15 +132,28 @@ const EXAM_SCHEDULES = [
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
   },
   {
-    id: 'x11-jumat',
-    day: 'Jumat',
-    className: 'X11',
+    id: 'x4-senin',
+    day: 'Senin',
+    className: 'X4',
+    time: '07.00–08.30',
+    subject: 'Matematika',
+    teacherName: TEACHER_NAME,
+    teacherPhoto: TEACHER_PHOTO,
+    notes: 'PSAS Matematika kelas X4. Masukkan kunci akses khusus kelas X4 dari pengawas.',
+    accessCode: 'KUNCIX4',
+    status: 'active',
+    gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
+  },
+  {
+    id: 'x6-senin',
+    day: 'Senin',
+    className: 'X6',
     time: '08.30–10.00',
     subject: 'Matematika',
     teacherName: TEACHER_NAME,
     teacherPhoto: TEACHER_PHOTO,
-    notes: 'PSAS Matematika kelas X11. Masukkan kunci akses khusus kelas X11 dari pengawas.',
-    accessCode: 'KUNCIX11',
+    notes: 'PSAS Matematika kelas X6. Masukkan kunci akses khusus kelas X6 dari pengawas.',
+    accessCode: 'KUNCIX6',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
   }
