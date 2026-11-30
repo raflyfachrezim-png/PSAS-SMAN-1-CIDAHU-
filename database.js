@@ -67,15 +67,15 @@ const EXAM_SCHEDULES = [
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
   },
   {
-    id: 'x2-rabu',
+    id: 'x12-rabu',
     day: 'Rabu',
-    className: 'X2',
+    className: 'X12',
     time: '07.00–08.30',
     subject: 'Matematika',
     teacherName: TEACHER_NAME,
     teacherPhoto: TEACHER_PHOTO,
-    notes: 'PSAS Matematika kelas X2. Masukkan kunci akses khusus kelas X2 dari pengawas.',
-    accessCode: 'KUNCIX2',
+    notes: 'PSAS Matematika kelas X12. Masukkan kunci akses khusus kelas X12 dari pengawas.',
+    accessCode: 'KUNCIX12',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
   },
@@ -128,6 +128,19 @@ const EXAM_SCHEDULES = [
     teacherPhoto: TEACHER_PHOTO,
     notes: 'PSAS Matematika kelas X5. Masukkan kunci akses khusus kelas X5 dari pengawas.',
     accessCode: 'KUNCIX5',
+    status: 'active',
+    gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
+  },
+  {
+    id: 'x8-jumat',
+    day: 'Jumat',
+    className: 'X8',
+    time: '10.00–11.30',
+    subject: 'Matematika',
+    teacherName: TEACHER_NAME,
+    teacherPhoto: TEACHER_PHOTO,
+    notes: 'PSAS Matematika kelas X8. Masukkan kunci akses khusus kelas X8 dari pengawas.',
+    accessCode: 'KUNCIX8',
     status: 'active',
     gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
   },
