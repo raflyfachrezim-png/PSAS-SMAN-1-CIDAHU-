@@ -4,11 +4,27 @@
 // - accessCode   : kunci masuk khusus per kelas
 // - status       : 'active' (bisa dibuka) | 'locked' (terkunci) | 'finished' (selesai)
 // - teacherPhoto : URL foto guru atau path file di repo (misal 'guru/rahayu.jpg')
+//                  Kosongkan ('') jika ingin pakai avatar inisial 'RK'
 // - gformUrl     : link Google Form soal
 // =====================================================================
 
 const TEACHER_NAME = 'Rahayu Kartini';
-const TEACHER_PHOTO = 'https://ui-avatars.com/api/?name=Rahayu+Kartini&background=0F172A&color=22D3EE&bold=true';
+const TEACHER_PHOTO = ''; // Kosongkan = pakai avatar RK. Isi URL/path foto jika sudah ada foto asli.
+
+// Avatar SVG inisial RK (langsung tampil tanpa nunggu server luar)
+const RK_AVATAR_SVG =
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+      <rect width="96" height="96" rx="48" fill="#0f172a"/>
+      <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#22d3ee" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="34" font-weight="800">RK</text>
+    </svg>`
+  );
+
+function getTeacherPhotoUrl(customPhoto) {
+  const clean = typeof customPhoto === 'string' ? customPhoto.trim() : '';
+  return clean ? clean : RK_AVATAR_SVG;
+}
 
 const EXAM_SCHEDULES = [
   {
@@ -153,52 +169,55 @@ function renderSchedules() {
   }
 
   emptyStateEl.classList.add('hidden');
-  gridEl.innerHTML = filtered.map((item) => `
-    <article class="exam-card bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between gap-4 shadow-2xs">
-      <div>
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-cyan-300 text-xs font-extrabold tracking-wide">
-              Kelas ${item.className}
-            </span>
-            <span class="text-xs font-semibold text-slate-500">${item.day}</span>
+  gridEl.innerHTML = filtered.map((item) => {
+    const photoSrc = getTeacherPhotoUrl(item.teacherPhoto);
+    return `
+      <article class="exam-card bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between gap-4 shadow-2xs">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-cyan-300 text-xs font-extrabold tracking-wide">
+                Kelas ${item.className}
+              </span>
+              <span class="text-xs font-semibold text-slate-500">${item.day}</span>
+            </div>
+            ${getStatusBadge(item.status)}
           </div>
-          ${getStatusBadge(item.status)}
+
+          <h3 class="text-lg font-extrabold text-slate-900">${item.subject}</h3>
+          <p class="text-xs font-semibold text-blue-700 mt-1 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>${item.time} WIB</span>
+          </p>
         </div>
 
-        <h3 class="text-lg font-extrabold text-slate-900">${item.subject}</h3>
-        <p class="text-xs font-semibold text-blue-700 mt-1 flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <span>${item.time} WIB</span>
-        </p>
-      </div>
-
-      <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <img
-            src="${item.teacherPhoto}"
-            alt="${item.teacherName}"
-            onerror="this.src='https://ui-avatars.com/api/?name=Rahayu+Kartini&background=0F172A&color=22D3EE&bold=true'"
-            class="w-9 h-9 rounded-full object-cover bg-slate-100 shrink-0"
-          />
-          <div class="min-w-0">
-            <p class="text-[11px] text-slate-400 font-medium">Guru Pengampu</p>
-            <p class="text-xs font-bold text-slate-700 truncate">${item.teacherName}</p>
+        <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img
+              src="${photoSrc}"
+              alt="${item.teacherName}"
+              onerror="this.onerror=null;this.src='${RK_AVATAR_SVG}'"
+              class="w-9 h-9 rounded-full object-cover bg-slate-900 shrink-0"
+            />
+            <div class="min-w-0">
+              <p class="text-[11px] text-slate-400 font-medium">Guru Pengampu</p>
+              <p class="text-xs font-bold text-slate-700 truncate">${item.teacherName}</p>
+            </div>
           </div>
-        </div>
 
-        <button
-          type="button"
-          onclick="openVerifyModal('${item.id}')"
-          class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-xs font-bold transition shrink-0 cursor-pointer"
-        >
-          Masuk Sesi
-        </button>
-      </div>
-    </article>
-  `).join('');
+          <button
+            type="button"
+            onclick="openVerifyModal('${item.id}')"
+            class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-xs font-bold transition shrink-0 cursor-pointer"
+          >
+            Masuk Sesi
+          </button>
+        </div>
+      </article>
+    `;
+  }).join('');
 }
 
 function openVerifyModal(id) {
@@ -213,9 +232,10 @@ function openVerifyModal(id) {
 
   const photoEl = document.getElementById('modal-teacher-photo');
   photoEl.onerror = () => {
-    photoEl.src = 'https://ui-avatars.com/api/?name=Rahayu+Kartini&background=0F172A&color=22D3EE&bold=true';
+    photoEl.onerror = null;
+    photoEl.src = RK_AVATAR_SVG;
   };
-  photoEl.src = schedule.teacherPhoto;
+  photoEl.src = getTeacherPhotoUrl(schedule.teacherPhoto);
 
   document.getElementById('modal-subject').textContent = `${schedule.subject} — Kelas ${schedule.className}`;
   document.getElementById('modal-teacher').textContent = schedule.teacherName;
