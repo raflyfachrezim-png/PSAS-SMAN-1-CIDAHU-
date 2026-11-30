@@ -28,6 +28,32 @@ function getTeacherPhotoUrl(customPhoto) {
 
 const EXAM_SCHEDULES = [
   {
+    id: 'x4-senin',
+    day: 'Senin',
+    className: 'X4',
+    time: '07.00–08.30',
+    subject: 'Matematika',
+    teacherName: TEACHER_NAME,
+    teacherPhoto: TEACHER_PHOTO,
+    notes: 'PSAS Matematika kelas X4. Masukkan kunci akses khusus kelas X4 dari pengawas.',
+    accessCode: 'KUNCIX4',
+    status: 'active',
+    gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
+  },
+  {
+    id: 'x6-senin',
+    day: 'Senin',
+    className: 'X6',
+    time: '08.30–10.00',
+    subject: 'Matematika',
+    teacherName: TEACHER_NAME,
+    teacherPhoto: TEACHER_PHOTO,
+    notes: 'PSAS Matematika kelas X6. Masukkan kunci akses khusus kelas X6 dari pengawas.',
+    accessCode: 'KUNCIX6',
+    status: 'active',
+    gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
+  },
+  {
     id: 'x3-selasa',
     day: 'Selasa',
     className: 'X3',
