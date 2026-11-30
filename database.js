@@ -1,0 +1,322 @@
+// =====================================================================
+// 1. DATA JADWAL & KODE PER KELAS (EDIT BAGIAN INI SAJA)
+// =====================================================================
+// status: 'active' | 'locked' | 'finished'
+// accessCode: kode unik khusus kelas tersebut
+// teacherPhoto: bisa pakai URL atau path file gambar di repo (misal 'guru/andi.jpg')
+
+const EXAM_SCHEDULES = [
+  {
+    id: 'x3-selasa',
+    day: 'Selasa',
+    className: 'X3',
+    time: '07.00–08.30',
+    subject: 'Matematika',
+    teacherName: 'Guru Matematika SMAN 1 Cidahu',
+    teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+X3&background=0F172A&color=22D3EE&bold=true',
+    notes: 'Masukkan kode akses khusus kelas X3 dari pengawas.',
+    accessCode: 'X3-MTK',
+    status: 'active',
+    gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
+  },
+  {
+    id: 'x2-rabu',
+    day: 'Rabu',
+    className: 'X2',
+    time: '07.00–08.30',
+    subject: 'Matematika',
+    teacherName: 'Guru Matematika SMAN 1 Cidahu',
+    teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+X2&background=0F172A&color=22D3EE&bold=true',
+    notes: 'Masukkan kode akses khusus kelas X2 dari pengawas.',
+    accessCode: 'X2-MTK',
+    status: 'active',
+    gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
+  },
+  {
+    id: 'x10-rabu',
+    day: 'Rabu',
+    className: 'X10',
+    time: '08.30–10.00',
+    subject: 'Matematika',
+    teacherName: 'Guru Matematika SMAN 1 Cidahu',
+    teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+X10&background=0F172A&color=22D3EE&bold=true',
+    notes: 'Masukkan kode akses khusus kelas X10 dari pengawas.',
+    accessCode: 'X10-MTK',
+    status: 'locked',
+    gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
+  },
+  {
+    id: 'x9-kamis',
+    day: 'Kamis',
+    className: 'X9',
+    time: '07.00–08.30',
+    subject: 'Matematika',
+    teacherName: 'Guru Matematika SMAN 1 Cidahu',
+    teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+X9&background=0F172A&color=22D3EE&bold=true',
+    notes: 'Masukkan kode akses khusus kelas X9 dari pengawas.',
+    accessCode: 'X9-MTK',
+    status: 'locked',
+    gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
+  },
+  {
+    id: 'x7-kamis',
+    day: 'Kamis',
+    className: 'X7',
+    time: '08.30–10.00',
+    subject: 'Matematika',
+    teacherName: 'Guru Matematika SMAN 1 Cidahu',
+    teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+X7&background=0F172A&color=22D3EE&bold=true',
+    notes: 'Masukkan kode akses khusus kelas X7 dari pengawas.',
+    accessCode: 'X7-MTK',
+    status: 'locked',
+    gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
+  },
+  {
+    id: 'x5-kamis',
+    day: 'Kamis',
+    className: 'X5',
+    time: '10.45–12.25',
+    subject: 'Matematika',
+    teacherName: 'Guru Matematika SMAN 1 Cidahu',
+    teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+X5&background=0F172A&color=22D3EE&bold=true',
+    notes: 'Masukkan kode akses khusus kelas X5 dari pengawas.',
+    accessCode: 'X5-MTK',
+    status: 'locked',
+    gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
+  },
+  {
+    id: 'x11-jumat',
+    day: 'Jumat',
+    className: 'X11',
+    time: '08.30–10.00',
+    subject: 'Matematika',
+    teacherName: 'Guru Matematika SMAN 1 Cidahu',
+    teacherPhoto: 'https://ui-avatars.com/api/?name=Guru+X11&background=0F172A&color=22D3EE&bold=true',
+    notes: 'Masukkan kode akses khusus kelas X11 dari pengawas.',
+    accessCode: 'X11-MTK',
+    status: 'locked',
+    gformUrl: 'https://forms.gle/jPdvBJL2cNeRK4HF9'
+  }
+];
+
+// =====================================================================
+// 2. LOGIKA PORTAL SISWA & VERIFIKASI KODE PER KELAS
+// =====================================================================
+let selectedDay = 'Semua';
+let searchQuery = '';
+let activeSchedule = null;
+let failedAttempts = 0;
+
+const gridEl = document.getElementById('schedule-grid');
+const emptyStateEl = document.getElementById('empty-state');
+const modalEl = document.getElementById('verify-modal');
+
+function getStatusBadge(status) {
+  if (status === 'active') {
+    return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Aktif
+    </span>`;
+  }
+  if (status === 'finished') {
+    return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
+      Selesai
+    </span>`;
+  }
+  return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+    Terkunci
+  </span>`;
+}
+
+function renderSchedules() {
+  const filtered = EXAM_SCHEDULES.filter((item) => {
+    const matchDay = selectedDay === 'Semua' || item.day === selectedDay;
+    const q = searchQuery.trim().toLowerCase();
+    const matchQuery =
+      !q ||
+      item.className.toLowerCase().includes(q) ||
+      item.subject.toLowerCase().includes(q) ||
+      item.teacherName.toLowerCase().includes(q);
+    return matchDay && matchQuery;
+  });
+
+  if (filtered.length === 0) {
+    gridEl.innerHTML = '';
+    emptyStateEl.classList.remove('hidden');
+    return;
+  }
+
+  emptyStateEl.classList.add('hidden');
+  gridEl.innerHTML = filtered.map((item) => `
+    <article class="exam-card bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between gap-4 shadow-2xs">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-navy-900 text-cyan-300 text-xs font-extrabold tracking-wide">
+              Kelas ${item.className}
+            </span>
+            <span class="text-xs font-semibold text-slate-500">${item.day}</span>
+          </div>
+          ${getStatusBadge(item.status)}
+        </div>
+
+        <h3 class="text-lg font-extrabold text-navy-900">${item.subject}</h3>
+        <p class="text-xs font-semibold text-brand-600 mt-1 flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>${item.time} WIB</span>
+        </p>
+      </div>
+
+      <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img
+            src="${item.teacherPhoto}"
+            alt="${item.teacherName}"
+            onerror="this.src='https://ui-avatars.com/api/?name=Guru&background=0F172A&color=22D3EE&bold=true'"
+            class="w-9 h-9 rounded-full object-cover bg-slate-100 shrink-0"
+          />
+          <div class="min-w-0">
+            <p class="text-[11px] text-slate-400 font-medium">Guru Pengampu</p>
+            <p class="text-xs font-bold text-slate-700 truncate">${item.teacherName}</p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="openVerifyModal('${item.id}')"
+          class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-brand-600 text-white text-xs font-bold transition shrink-0 cursor-pointer"
+        >
+          Masuk Sesi
+        </button>
+      </div>
+    </article>
+  `).join('');
+}
+
+function openVerifyModal(id) {
+  const schedule = EXAM_SCHEDULES.find((s) => s.id === id);
+  if (!schedule) return;
+
+  activeSchedule = schedule;
+  failedAttempts = 0;
+
+  document.getElementById('modal-badge').textContent = `Kelas ${schedule.className} • ${schedule.day}`;
+  document.getElementById('modal-title').textContent = `Ujian ${schedule.subject}`;
+
+  const photoEl = document.getElementById('modal-teacher-photo');
+  photoEl.onerror = () => {
+    photoEl.src = 'https://ui-avatars.com/api/?name=Guru&background=0F172A&color=22D3EE&bold=true';
+  };
+  photoEl.src = schedule.teacherPhoto;
+
+  document.getElementById('modal-subject').textContent = `${schedule.subject} — Kelas ${schedule.className}`;
+  document.getElementById('modal-teacher').textContent = schedule.teacherName;
+  document.getElementById('modal-time').textContent = `${schedule.day}, ${schedule.time} WIB`;
+  document.getElementById('modal-notes').textContent = schedule.notes || 'Masukkan kode akses sesuai kelas kamu.';
+
+  const codeInput = document.getElementById('access-code-input');
+  const feedbackEl = document.getElementById('verify-feedback');
+  const gformBox = document.getElementById('gform-action-box');
+  const submitBtn = document.getElementById('verify-submit-btn');
+
+  codeInput.value = '';
+  codeInput.disabled = false;
+  submitBtn.disabled = false;
+  feedbackEl.className = 'hidden';
+  feedbackEl.textContent = '';
+  gformBox.classList.add('hidden');
+
+  modalEl.classList.remove('hidden');
+  modalEl.classList.add('flex');
+  setTimeout(() => codeInput.focus(), 50);
+}
+
+function closeVerifyModal() {
+  modalEl.classList.add('hidden');
+  modalEl.classList.remove('flex');
+  activeSchedule = null;
+}
+
+document.querySelectorAll('.day-tab').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    selectedDay = btn.dataset.day;
+    document.querySelectorAll('.day-tab').forEach((b) => {
+      b.className = 'day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer';
+    });
+    btn.className = 'day-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap bg-navy-900 text-white shadow-sm cursor-pointer';
+    renderSchedules();
+  });
+});
+
+document.getElementById('search-class').addEventListener('input', (e) => {
+  searchQuery = e.target.value;
+  renderSchedules();
+});
+
+document.getElementById('close-modal').addEventListener('click', closeVerifyModal);
+modalEl.addEventListener('click', (e) => {
+  if (e.target === modalEl) closeVerifyModal();
+});
+
+document.getElementById('verify-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!activeSchedule) return;
+
+  const feedbackEl = document.getElementById('verify-feedback');
+  const gformBox = document.getElementById('gform-action-box');
+  const gformBtn = document.getElementById('gform-link-btn');
+  const inputVal = document.getElementById('access-code-input').value.trim().toUpperCase();
+  const expectedCode = String(activeSchedule.accessCode || '').trim().toUpperCase();
+
+  gformBox.classList.add('hidden');
+
+  if (activeSchedule.status === 'locked') {
+    feedbackEl.className = 'p-3.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200';
+    feedbackEl.textContent = `Sesi ujian kelas ${activeSchedule.className} masih terkunci. Tunggu sampai pengawas membuka sesi.`;
+    return;
+  }
+
+  if (activeSchedule.status === 'finished') {
+    feedbackEl.className = 'p-3.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200';
+    feedbackEl.textContent = `Sesi ujian kelas ${activeSchedule.className} sudah selesai.`;
+    return;
+  }
+
+  if (!inputVal) {
+    feedbackEl.className = 'p-3.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200';
+    feedbackEl.textContent = `Masukkan kode akses khusus untuk kelas ${activeSchedule.className}.`;
+    return;
+  }
+
+  if (inputVal === expectedCode) {
+    failedAttempts = 0;
+    feedbackEl.className = 'p-3.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
+    feedbackEl.textContent = `Kode akses kelas ${activeSchedule.className} valid! Klik tombol di bawah untuk membuka Google Form.`;
+    gformBtn.href = activeSchedule.gformUrl;
+    gformBox.classList.remove('hidden');
+  } else {
+    failedAttempts++;
+    feedbackEl.className = 'p-3.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200';
+    feedbackEl.textContent = `Kode salah untuk kelas ${activeSchedule.className} (gagal ${failedAttempts}x). Pastikan pakai kode kelas yang sesuai.`;
+  }
+});
+
+function updateClock() {
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('id-ID', {
+    timeZone: 'Asia/Jakarta',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  });
+  const shortTime = timeStr.slice(0, 5);
+  document.getElementById('live-clock').textContent = `${timeStr} WIB`;
+  document.getElementById('hero-clock').textContent = `${shortTime} WIB`;
+}
+
+document.getElementById('footer-year').textContent = new Date().getFullYear();
+updateClock();
+setInterval(updateClock, 1000);
+
+renderSchedules();
