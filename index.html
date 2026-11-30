@@ -10,88 +10,66 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              900: '#0F172A',
-              800: '#1E293B',
-            },
-            brand: {
-              600: '#1D4ED8',
-              700: '#1E40AF',
-            },
-            accent: {
-              400: '#22D3EE',
-              500: '#06B6D4',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500/20 selection:text-cyan-900">
+<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-400/30 selection:text-slate-950">
 
-  <!-- HEADER -->
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+  <!-- TOPBAR -->
+  <header class="sticky top-0 z-30 bg-[#070c18]/95 backdrop-blur-md border-b border-slate-800 text-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="#" class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-navy-900 text-cyan-400 flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm shrink-0 border border-cyan-500/30">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 text-slate-950 flex items-center justify-center font-extrabold text-sm tracking-tight shadow-md shrink-0">
           S1C
         </div>
         <div class="truncate">
-          <p class="text-sm sm:text-base font-bold text-navy-900 leading-tight truncate">SMAN 1 Cidahu</p>
-          <p class="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Gerbang Evaluasi Akademik Digital</p>
+          <p class="text-sm sm:text-base font-extrabold text-white leading-tight truncate">SMAN 1 Cidahu</p>
+          <p class="text-[11px] sm:text-xs text-cyan-300/90 font-medium truncate">Portal Ujian Berbasis Kelas</p>
         </div>
       </a>
 
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200/80 text-xs font-semibold text-slate-700">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      <div class="flex items-center gap-2.5 sm:gap-4 shrink-0">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-xs font-semibold text-cyan-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span id="live-clock">00:00:00 WIB</span>
         </div>
 
-        <a href="#petunjuk" class="text-xs sm:text-sm font-semibold text-slate-600 hover:text-brand-600 px-3 py-1.5 rounded-lg transition">
+        <a href="#petunjuk" class="text-xs sm:text-sm font-semibold text-slate-200 hover:text-cyan-300 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700 transition">
           Petunjuk
         </a>
       </div>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero-pattern text-white relative overflow-hidden border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 relative z-10">
+  <!-- HERO SECTION -->
+  <section class="hero-dark-theme border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
       <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-semibold mb-4">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-400/15 border border-cyan-400/40 text-cyan-300 text-xs font-bold mb-4">
+          <svg class="w-3.5 h-3.5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
-          <span>Portal Akses Ujian Per Kelas</span>
+          <span>Akses Soal Terkunci Per Kelas</span>
         </div>
 
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] mb-4">
-          PORTAL <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">UJIAN ONLINE</span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] text-white mb-4">
+          PORTAL <span class="text-cyan-400">UJIAN ONLINE</span>
         </h1>
 
-        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mb-6">
-          Pilih hari dan kelas sesuai jadwal ujian <strong class="text-white font-semibold">SMAN 1 Cidahu</strong>, lalu masukkan kunci akses khusus kelasmu dari pengawas untuk membuka lembar soal.
+        <p class="text-slate-200 text-sm sm:text-base leading-relaxed max-w-2xl mb-7">
+          Pilih hari dan kelas sesuai jadwal ujian <strong class="text-white font-bold underline decoration-cyan-400/70 decoration-2 underline-offset-4">SMAN 1 Cidahu</strong>, lalu masukkan kunci akses khusus kelasmu dari pengawas untuk membuka lembar soal.
         </p>
 
         <div class="flex flex-wrap items-center gap-3">
-          <a href="#jadwal-ujian" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-lg shadow-blue-950/40 transition">
+          <a href="#jadwal-ujian" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg shadow-blue-950/60 transition">
             <span>Pilih Jadwal & Kelas</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </a>
-          <div class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm text-slate-200">
-            <span>Jam Sekarang:</span>
-            <strong id="hero-clock" class="text-cyan-300 font-bold">--:-- WIB</strong>
+
+          <div class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-xs sm:text-sm text-slate-200">
+            <span>Waktu WIB:</span>
+            <strong id="hero-clock" class="text-cyan-300 font-extrabold">--:-- WIB</strong>
           </div>
         </div>
       </div>
@@ -105,12 +83,14 @@
     <section id="jadwal-ujian" class="space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Jadwal & Sesi</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-0.5">Daftar Sesi Ujian Kelas</h2>
-          <p class="text-sm text-slate-500 mt-1">Klik kartu kelas kamu lalu masukkan kunci akses khusus kelas tersebut.</p>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-md">
+            Jadwal & Sesi
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5">Daftar Sesi Ujian Kelas</h2>
+          <p class="text-sm text-slate-600 mt-1">Klik kartu kelas kamu lalu masukkan kunci akses khusus kelas tersebut.</p>
         </div>
 
-        <div class="relative w-full sm:w-64">
+        <div class="relative w-full sm:w-68">
           <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
@@ -118,71 +98,73 @@
             type="text"
             id="search-class"
             placeholder="Cari kelas (misal: X3, X10)..."
-            class="w-full pl-10 pr-4 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-500 transition"
+            class="w-full pl-10 pr-4 py-2.5 text-sm font-medium bg-white text-slate-900 border border-slate-300 rounded-xl shadow-2xs focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-600 transition"
           />
         </div>
       </div>
 
       <!-- Tab Filter Hari -->
       <div id="day-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filter Hari Ujian">
-        <button type="button" data-day="Semua" class="day-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap bg-navy-900 text-white shadow-sm cursor-pointer">
+        <button type="button" data-day="Semua" class="day-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap bg-[#070c18] text-white shadow-sm cursor-pointer">
           Semua Hari
         </button>
-        <button type="button" data-day="Selasa" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer">
+        <button type="button" data-day="Selasa" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white text-slate-700 hover:bg-slate-50 border border-slate-300 cursor-pointer">
           Selasa
         </button>
-        <button type="button" data-day="Rabu" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer">
+        <button type="button" data-day="Rabu" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white text-slate-700 hover:bg-slate-50 border border-slate-300 cursor-pointer">
           Rabu
         </button>
-        <button type="button" data-day="Kamis" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer">
+        <button type="button" data-day="Kamis" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white text-slate-700 hover:bg-slate-50 border border-slate-300 cursor-pointer">
           Kamis
         </button>
-        <button type="button" data-day="Jumat" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer">
+        <button type="button" data-day="Jumat" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white text-slate-700 hover:bg-slate-50 border border-slate-300 cursor-pointer">
           Jumat
         </button>
       </div>
 
+      <!-- Grid Jadwal -->
       <div id="schedule-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
+      <!-- Empty State -->
       <div id="empty-state" class="hidden text-center py-12 px-4 bg-white rounded-2xl border border-dashed border-slate-300">
-        <p class="text-slate-700 font-bold text-base">Jadwal ujian tidak ditemukan</p>
+        <p class="text-slate-800 font-bold text-base">Jadwal ujian tidak ditemukan</p>
         <p class="text-slate-500 text-sm mt-1">Coba pilih hari lain atau hapus kata kunci pencarian kelas.</p>
       </div>
     </section>
 
     <!-- PETUNJUK -->
-    <section id="petunjuk" class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-2xs">
-      <div class="flex items-center gap-2.5 mb-5">
-        <span class="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-700 flex items-center justify-center font-bold">
+    <section id="petunjuk" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </span>
         <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-navy-900">Petunjuk Akses Ujian</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Setiap kelas memiliki kunci akses sendiri yang diberikan pengawas.</p>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Petunjuk Akses Ujian</h2>
+          <p class="text-xs sm:text-sm text-slate-600">Tiap kelas memakai kunci akses tersendiri yang diinformasikan pengawas.</p>
         </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-          <span class="inline-block text-xs font-extrabold text-brand-600 bg-blue-50 px-2.5 py-0.5 rounded-md mb-2">LANGKAH 1</span>
-          <h3 class="font-bold text-sm text-navy-900 mb-1">Pilih Hari & Kelas</h3>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="inline-block text-[11px] font-extrabold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-md mb-2">LANGKAH 1</span>
+          <h3 class="font-bold text-sm text-slate-900 mb-1">Pilih Hari & Kelas</h3>
           <p class="text-xs text-slate-600 leading-relaxed">Cari jadwal sesuai hari dan kelasmu lalu klik <strong>Masuk Sesi</strong>.</p>
         </div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-          <span class="inline-block text-xs font-extrabold text-brand-600 bg-blue-50 px-2.5 py-0.5 rounded-md mb-2">LANGKAH 2</span>
-          <h3 class="font-bold text-sm text-navy-900 mb-1">Gunakan Kunci Kelas</h3>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="inline-block text-[11px] font-extrabold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-md mb-2">LANGKAH 2</span>
+          <h3 class="font-bold text-sm text-slate-900 mb-1">Gunakan Kunci Kelas</h3>
           <p class="text-xs text-slate-600 leading-relaxed">Masukkan kunci akses yang sesuai dengan kelasmu, bukan kunci kelas lain.</p>
         </div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-          <span class="inline-block text-xs font-extrabold text-brand-600 bg-blue-50 px-2.5 py-0.5 rounded-md mb-2">LANGKAH 3</span>
-          <h3 class="font-bold text-sm text-navy-900 mb-1">Buka Lembar Soal</h3>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="inline-block text-[11px] font-extrabold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-md mb-2">LANGKAH 3</span>
+          <h3 class="font-bold text-sm text-slate-900 mb-1">Buka Lembar Soal</h3>
           <p class="text-xs text-slate-600 leading-relaxed">Setelah kunci cocok dan sesi aktif, tombol Google Form akan muncul.</p>
         </div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-          <span class="inline-block text-xs font-extrabold text-brand-600 bg-blue-50 px-2.5 py-0.5 rounded-md mb-2">LANGKAH 4</span>
-          <h3 class="font-bold text-sm text-navy-900 mb-1">Kirim Jawaban</h3>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="inline-block text-[11px] font-extrabold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-md mb-2">LANGKAH 4</span>
+          <h3 class="font-bold text-sm text-slate-900 mb-1">Kirim Jawaban</h3>
           <p class="text-xs text-slate-600 leading-relaxed">Kerjakan ujian sampai tuntas dan pastikan menekan tombol Kirim di Google Form.</p>
         </div>
       </div>
@@ -190,7 +172,7 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="bg-navy-900 text-slate-300 border-t border-slate-800 mt-12">
+  <footer class="bg-[#070c18] text-slate-300 border-t border-slate-800 mt-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
       <div>
         <p class="text-sm font-bold text-white">SMAN 1 Cidahu</p>
@@ -203,16 +185,16 @@
   </footer>
 
   <!-- MODAL VERIFIKASI KUNCI KELAS -->
-  <div id="verify-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-900/70 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div id="verify-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-animate bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
+      <div class="px-6 py-4 bg-[#070c18] text-white flex items-center justify-between border-b border-slate-800">
         <div>
-          <span id="modal-badge" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">
+          <span id="modal-badge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">
             Kelas X3 • Selasa
           </span>
-          <h3 id="modal-title" class="text-lg font-extrabold mt-1">Verifikasi Kunci Kelas</h3>
+          <h3 id="modal-title" class="text-lg font-extrabold text-white mt-1.5">Verifikasi Kunci Kelas</h3>
         </div>
-        <button id="close-modal" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-200 transition cursor-pointer" aria-label="Tutup modal">
+        <button id="close-modal" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-200 transition cursor-pointer" aria-label="Tutup modal">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -220,16 +202,16 @@
       </div>
 
       <div class="p-6 space-y-5">
-        <div class="flex items-center gap-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+        <div class="flex items-center gap-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
           <img id="modal-teacher-photo" src="" alt="Foto Guru" class="w-14 h-14 rounded-full object-cover border-2 border-cyan-500/40 shrink-0 bg-slate-200" />
           <div class="min-w-0">
-            <p id="modal-subject" class="text-sm font-extrabold text-navy-900 truncate">Matematika</p>
+            <p id="modal-subject" class="text-sm font-extrabold text-slate-900 truncate">Matematika</p>
             <p id="modal-teacher" class="text-xs font-semibold text-slate-700 truncate">Nama Guru Pengampu</p>
             <p id="modal-time" class="text-xs text-slate-500 mt-0.5">07.00 – 08.30 WIB</p>
           </div>
         </div>
 
-        <p id="modal-notes" class="text-xs text-slate-600 bg-blue-50/70 border border-blue-100 rounded-xl px-3.5 py-2.5 leading-relaxed">
+        <p id="modal-notes" class="text-xs text-slate-700 bg-blue-50 border border-blue-200/80 rounded-xl px-3.5 py-2.5 leading-relaxed">
           Keterangan ujian akan tampil di sini.
         </p>
 
@@ -243,14 +225,14 @@
               id="access-code-input"
               autocomplete="off"
               placeholder="Masukkan kunci kelas dari pengawas"
-              class="w-full px-4 py-3 text-sm font-bold tracking-widest uppercase bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600 focus:bg-white transition"
+              class="w-full px-4 py-3 text-sm font-bold tracking-widest uppercase bg-slate-50 text-slate-900 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/30 focus:border-blue-600 focus:bg-white transition"
             />
           </div>
 
           <button
             type="submit"
             id="verify-submit-btn"
-            class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
+            class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>Buka Kunci Soal</span>
           </button>
@@ -276,7 +258,7 @@
     </div>
   </div>
 
-  <!-- SATU FILE DATABASE + LOGIKA -->
+  <!-- DATABASE + LOGIKA -->
   <script src="database.js"></script>
 </body>
 </html>
